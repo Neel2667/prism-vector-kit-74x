@@ -6,7 +6,14 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 - **Unified Riddle:** Title (`35–55` chars, `<60`), Thumbnail (`1280x720` & `1080x1920`, `0–3` curiosity words, `45–65%` focal subject, zero captions/UI), and first `15 s` pose ONE exact riddle without spoiling the answer.
 - **0–30s Long Cold Open:** `0:00–0:05` mid-action paradox -> `0:05–0:15` break viewer intuition -> `0:15–0:30` lock the core question. Zero roadmaps or pre-hook chapter titles.
 - **Mid-Video Retention:** Open curiosity loops every `60–90 s`, visual pattern interrupt every `~45 s`, subtle 3s corner subscribe pill around `4:30` (zero narration pause), end-card comment question in the final `15 s`.
-- **Test & Compare Variants:** Include 3 Title + Thumbnail text A/B pairings in `youtube-upload-pack.md`.
+- **Test & Compare Variants:** Include 3 Title + Thumbnail text A/B pairings in `youtube-upload-pack.md`, and verify every thumbnail passes a `160px` mobile-scale instant-read test (`< 0.5 s` clear focal paradox).
+- **Topic Lane Consistency:** Keep upcoming episodes anchored tightly in our highest-performing lane (*Hidden Engineering Wonders, Disasters & Everyday Physics Paradoxes*) so YouTube calibrates the seed audience past 1,000 views instead of resetting every upload.
+- **Binge Bridge Ending:** Pair the final comment question with a crisp 1-line curiosity tease toward the next related mystery/Short to extend viewer session time.
+
+## 1B. Human Storytelling, Deadpan Wit & Character Reactions (Kurzgesagt + Primal Space)
+- **Deadpan Engineering Irony (Zero Forced Jokes):** Never insert cheesy puns, memes, or hype banter. Instead, add **1 dry deadpan understatement every ~60–90 s** right when a number or human decision sounds absurd (*"So they built an industrial ice factory in the middle of the Nevada desert — because of course they did."*).
+- **Expressive Mini-Characters:** Give on-screen workers/citizens/engineers subtle life (blinking eyes, wiping sweat when heat spikes, scratching heads at blueprints, ducking when cracks snap) so the viewer feels human stakes without slowing the story.
+- **Real Human Pressure & Spoken Rhythm:** Highlight ego, fear, deadlines, and stubborn engineers; write with natural contractions, short 2–4 word pivots (*"Big problem."*, *"Not even close."*), and instant everyday scale anchors for every huge number.
 
 ## 2. Shorts Architecture (Zack D. Films)
 - **Runtime & Density:** `32–42 s` (`55–85` words @ `150–165 WPM`, zero filler).
