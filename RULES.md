@@ -17,7 +17,8 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
   - Use **`Path2D(svgPathD)`** organic Bezier silhouettes + **single top-left light source + 2-tone gradients** on every major form (no unshaded flat `fillRect` boxes).
   - Build **3-layer atmospheric stages** (`drawAtelierBg`, `drawSkySeaStage`, `drawCloud` parallax banks, radial `glow()`, twinkling `sparkle()`, drifting dust motes) instead of flat solid dark backgrounds.
   - Replace plain UI boxes/arrows with `drawGlassCard()` (top specular rim + gradient + diagonal sheen) and `drawConduitFlow()` (glowing pipes + comet packets).
-  - Never cheat by re-cropping 5 fixed sets across 100 cuts — pair each major beat with a fresh visual metaphor (`1` sentence = `1` concrete illustrated progression).
+  - Never cheat by re-cropping 5 fixed sets across 100 cuts — dedicate **35–50+ genuinely distinct, richly illustrated bespoke scenes** in Long (and **14–16 distinct cuts** in Short). Every scene must be visually self-sufficient (you should understand the concept even with sound muted): replace "text in a rounded box" cards with animated physical metaphors and continuous scale-zoom chains (`map → site → cross-section → microscopic level`).
+  - **Self-Critique Visual Gate Before Final Render:** Export keyframe PNGs / contact sheets across every act (`0:00–0:30`, `Act 1–4`, `climax`, `end card`, all Short cuts, and all 4 thumbnails at full-res + `160px`), visually inspect them, and **re-craft any scene that still looks flat, empty, boxy, or repetitive** before rendering the final MP4s.
 - **Real Human Pressure & Spoken Rhythm:** Highlight ego, fear, deadlines, and stubborn engineers; write with natural contractions, short 2–4 word pivots (*"Big problem."*, *"Not even close."*), and instant everyday scale anchors for every huge number. Keep **every scale comparison visual rich and visible from frame 1** (`heroFillMean >= 0.65`; never hide the main comparison object at `alpha = 0` during the opening 20% of a cut).
 
 ## 2. Shorts Architecture (Zack D. Films)
@@ -40,8 +41,7 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 
 ## 5. Mandatory Standalone Deliverables & Static HTTP Serving (Neat Downloader Ready)
 Never omit `.mp4`s or `.jpg` thumbnails from downloads, and **never hide MP4 downloads behind a Next.js SSR build (`fs.statSync` / `next build` stripping runtime files into `"is rendering…"` placeholders)**:
-- Render cleanly at `30 fps`, `-crf 22`, `-maxrate 6M` so `./publish/<slug>_long_1080p.mp4` stays **`< 95 MB`** (fits cleanly under `100 MB` proxy/export caps) and `./publish/<slug>_short_1080x1920.mp4` stays **`< 15 MB`**.
-- Deliver and serve directly from static `./publish/` (copy into `public/publish/` if using Vite static dev, OR serve directly with **`template/serve.mjs`** which supports `Accept-Ranges: bytes` + `206 Partial Content`):
+- Render cleanly at `30 fps` (or `60 fps` if fast), `-crf 19 -preset fast`, `-maxrate 8M` for razor-sharp edges, and serve via static `./publish/` (copy into `public/publish/` or `template/serve.mjs` with `Accept-Ranges: bytes` + `206 Partial Content` — NEVER Next.js SSR build splits):
   - `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` fps, H.264 `yuv420p`, `< 95 MB`)
   - `./publish/<slug>_short_1080x1920.mp4` (`1080x1920`, `30` fps, H.264 `yuv420p`)
   - `./publish/<slug>_thumb_16x9_1280x720.jpg` (plus Variant B & C 16:9 JPGs) & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)

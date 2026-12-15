@@ -173,8 +173,8 @@ if (cmd === 'prep') {
     '-y', '-loglevel', 'error',
     '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${Fm.w}x${Fm.h}`, '-r', String(FPS), '-i', '-',
     '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-tune', 'animation',
-    '-maxrate', '6M', '-bufsize', '12M', '-g', String(FPS * 2), '-keyint_min', String(FPS * 2), '-sc_threshold', '0',
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '19', '-tune', 'animation',
+    '-maxrate', '8M', '-bufsize', '16M', '-g', String(FPS * 2), '-keyint_min', String(FPS * 2), '-sc_threshold', '0',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-r', String(FPS), '-an', '-movflags', '+faststart', out,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });
