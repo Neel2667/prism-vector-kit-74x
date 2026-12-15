@@ -35,3 +35,4 @@ Check this list AND the live tracking sheet before selecting a topic:
 31. Why revolving doors save skyscrapers energy
 32. Why $9.99 prices trick human brains (left-digit bias)
 33. London Millennium Bridge wobble (synchronous lateral excitation)
+34. Lake Peigneur disaster (14-inch drill hole drained an entire lake, 1980)

@@ -6,7 +6,7 @@ import { once } from 'node:events';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const { createCanvas, GlobalFonts, loadImage } = require('@napi-rs/canvas');
+const { createCanvas, GlobalFonts, loadImage, Path2D } = require('@napi-rs/canvas');
 
 const DIR = process.cwd();
 const WORK = path.join(DIR, 'work');
@@ -38,7 +38,7 @@ const manifestLine = scripts[6].match(/function manifest\(Fm\)\{[^\n]+\}/)[0];
 
 const ctxObj = {
   console, Math, Array, Object, String, Number, Boolean, JSON, Date, RegExp, Error, Promise,
-  Map, Set, Float32Array, Uint8Array, Uint8ClampedArray,
+  Map, Set, Float32Array, Uint8Array, Uint8ClampedArray, Path2D,
   document: {
     createElement(tag) {
       if (tag === 'canvas') return createCanvas(10, 10);
@@ -145,7 +145,7 @@ function saveJpgThumb(kind, outPath) {
 }
 
 const cmd = process.argv[2];
-const FPS = parseInt(process.env.FPS || '60', 10);
+const FPS = parseInt(process.env.FPS || '30', 10);
 
 if (cmd === 'prep') {
   fs.writeFileSync(path.join(WORK, 'manifest_long.json'), E.manifest(E.LONG));
@@ -173,8 +173,8 @@ if (cmd === 'prep') {
     '-y', '-loglevel', 'error',
     '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${Fm.w}x${Fm.h}`, '-r', String(FPS), '-i', '-',
     '-vf', 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-tune', 'animation',
-    '-maxrate', '8M', '-bufsize', '16M', '-g', String(FPS * 2), '-keyint_min', String(FPS * 2), '-sc_threshold', '0',
+    '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-tune', 'animation',
+    '-maxrate', '6M', '-bufsize', '12M', '-g', String(FPS * 2), '-keyint_min', String(FPS * 2), '-sc_threshold', '0',
     '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
     '-r', String(FPS), '-an', '-movflags', '+faststart', out,
   ], { stdio: ['pipe', 'inherit', 'inherit'] });

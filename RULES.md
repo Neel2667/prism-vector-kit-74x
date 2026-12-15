@@ -12,7 +12,12 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 
 ## 1B. Human Storytelling, Deadpan Wit & Character Reactions (Kurzgesagt + Primal Space)
 - **Deadpan Engineering Irony (Zero Forced Jokes):** Never insert cheesy puns, memes, or hype banter. Instead, add **1 dry deadpan understatement every ~60–90 s** right when a number or human decision sounds absurd (*"So they built an industrial ice factory in the middle of the Nevada desert — because of course they did."*).
-- **Expressive Mini-Characters:** Give on-screen workers/citizens/engineers subtle life (blinking eyes, wiping sweat when heat spikes, scratching heads at blueprints, ducking when cracks snap) using sleek modern geometric/silhouette proportions (like Ep 37's clean silhouette/vector workers — avoid boxy/cartoon goggle-eyes on close-up thumbnails).
+- **Expressive Kurzgesagt-Grade Characters (`template/art_kit.mjs`):** NEVER draw stick-limb characters (`lineWidth` sticks) or goggle-eye capsules. Use/adapt `drawCharacter()` in `template/art_kit.mjs` (rounded 2-tone Bezier torsos, curved gradient faces, clipped sclera + colored iris + white catchlight eyes, optional helmet/robot visor, blinking/sweating/waving/scratching) and id-free crowd casting.
+- **Kurzgesagt Visual Craft (`template/art_kit.mjs` — No Programmer Primitives):**
+  - Use **`Path2D(svgPathD)`** organic Bezier silhouettes + **single top-left light source + 2-tone gradients** on every major form (no unshaded flat `fillRect` boxes).
+  - Build **3-layer atmospheric stages** (`drawAtelierBg`, `drawSkySeaStage`, `drawCloud` parallax banks, radial `glow()`, twinkling `sparkle()`, drifting dust motes) instead of flat solid dark backgrounds.
+  - Replace plain UI boxes/arrows with `drawGlassCard()` (top specular rim + gradient + diagonal sheen) and `drawConduitFlow()` (glowing pipes + comet packets).
+  - Never cheat by re-cropping 5 fixed sets across 100 cuts — pair each major beat with a fresh visual metaphor (`1` sentence = `1` concrete illustrated progression).
 - **Real Human Pressure & Spoken Rhythm:** Highlight ego, fear, deadlines, and stubborn engineers; write with natural contractions, short 2–4 word pivots (*"Big problem."*, *"Not even close."*), and instant everyday scale anchors for every huge number. Keep **every scale comparison visual rich and visible from frame 1** (`heroFillMean >= 0.65`; never hide the main comparison object at `alpha = 0` during the opening 20% of a cut).
 
 ## 2. Shorts Architecture (Zack D. Films)
@@ -33,11 +38,13 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 - **Clean Atmospheric Mix (Zero Noise Walls / Zero Foley Spam):** Keep room/wind ambience ultra-subtle (`<= -28 dB` below voice, soft `< 300 Hz` warm air only — NEVER unducked `6x` white-noise ocean/crowd static), never spam repetitive `while` loops of footsteps/ticks/sawtooth creaks/highpass white-noise `hiss` under speech, use **0.3–0.5 s complete music+ambience silence dropouts before major twists**, and use soft warm tactile accents (`<= -18 dB` below voice).
 - **Master Target:** Sidechain duck music (`-16 dB`), ambience (`-12 dB`), and accent SFX cleanly under speech; two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` AAC.
 
-## 5. Mandatory Standalone Deliverables & Downloadable Page UI
-Never omit `.mp4`s or `.jpg` thumbnails from downloads. Deliver and **expose EVERY file below as a direct clickable HTTP download link (`<a href="/publish/..." download>` / served statically from `public/publish/` or root `publish/`) right on the rendered preview page** (so a download manager like **Neat Download Manager** can grab every MP4, thumbnail, SRT, and upload pack directly from the page without size-capped bundle omissions):
-- `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` or `60` fps, H.264 `yuv420p`)
-- `./publish/<slug>_short_1080x1920.mp4` (`1080x1920`, `30` or `60` fps, H.264 `yuv420p`)
-- `./publish/<slug>_thumb_16x9_1280x720.jpg` (plus Variant B & C 16:9 JPGs) & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)
-- `./publish/<slug>_long.srt` & `./publish/<slug>_short.srt`
-- `./publish/youtube-upload-pack.md`
-Show file size + direct download button + exact URL for every deliverable visibly on the main page (plus a clean "Copy all direct URLs" box for batch grabbing with Neat Downloader).
+## 5. Mandatory Standalone Deliverables & Static HTTP Serving (Neat Downloader Ready)
+Never omit `.mp4`s or `.jpg` thumbnails from downloads, and **never hide MP4 downloads behind a Next.js SSR build (`fs.statSync` / `next build` stripping runtime files into `"is rendering…"` placeholders)**:
+- Render cleanly at `30 fps`, `-crf 22`, `-maxrate 6M` so `./publish/<slug>_long_1080p.mp4` stays **`< 95 MB`** (fits cleanly under `100 MB` proxy/export caps) and `./publish/<slug>_short_1080x1920.mp4` stays **`< 15 MB`**.
+- Deliver and serve directly from static `./publish/` (copy into `public/publish/` if using Vite static dev, OR serve directly with **`template/serve.mjs`** which supports `Accept-Ranges: bytes` + `206 Partial Content`):
+  - `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` fps, H.264 `yuv420p`, `< 95 MB`)
+  - `./publish/<slug>_short_1080x1920.mp4` (`1080x1920`, `30` fps, H.264 `yuv420p`)
+  - `./publish/<slug>_thumb_16x9_1280x720.jpg` (plus Variant B & C 16:9 JPGs) & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)
+  - `./publish/<slug>_long.srt` & `./publish/<slug>_short.srt`
+  - `./publish/youtube-upload-pack.md`
+- **Mandatory Live HTTP Verification Gate:** Before finishing, run `curl -sI` against the actually running web preview URL (`http://127.0.0.1:<PORT>/publish/<slug>_long_1080p.mp4` and `..._short_1080x1920.mp4`) and verify BOTH return **`HTTP/1.1 200 OK`**, `Content-Type: video/mp4`, and `Content-Length > 5000000`, AND verify `curl -s http://127.0.0.1:<PORT>/` contains real `<a href="/publish/...mp4" download>` links + exact file sizes + copyable direct URLs for Neat Download Manager (NEVER `"is rendering…"` / `"not rendered"`).
