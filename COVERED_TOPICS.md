@@ -34,3 +34,4 @@ Check this list AND the live tracking sheet before selecting a topic:
 30. How Post-it Notes were invented from failed glue
 31. Why revolving doors save skyscrapers energy
 32. Why $9.99 prices trick human brains (left-digit bias)
+33. London Millennium Bridge wobble (synchronous lateral excitation)

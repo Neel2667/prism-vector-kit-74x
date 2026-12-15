@@ -12,31 +12,32 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 
 ## 1B. Human Storytelling, Deadpan Wit & Character Reactions (Kurzgesagt + Primal Space)
 - **Deadpan Engineering Irony (Zero Forced Jokes):** Never insert cheesy puns, memes, or hype banter. Instead, add **1 dry deadpan understatement every ~60–90 s** right when a number or human decision sounds absurd (*"So they built an industrial ice factory in the middle of the Nevada desert — because of course they did."*).
-- **Expressive Mini-Characters:** Give on-screen workers/citizens/engineers subtle life (blinking eyes, wiping sweat when heat spikes, scratching heads at blueprints, ducking when cracks snap) so the viewer feels human stakes without slowing the story.
-- **Real Human Pressure & Spoken Rhythm:** Highlight ego, fear, deadlines, and stubborn engineers; write with natural contractions, short 2–4 word pivots (*"Big problem."*, *"Not even close."*), and instant everyday scale anchors for every huge number.
+- **Expressive Mini-Characters:** Give on-screen workers/citizens/engineers subtle life (blinking eyes, wiping sweat when heat spikes, scratching heads at blueprints, ducking when cracks snap) using sleek modern geometric/silhouette proportions (like Ep 37's clean silhouette/vector workers — avoid boxy/cartoon goggle-eyes on close-up thumbnails).
+- **Real Human Pressure & Spoken Rhythm:** Highlight ego, fear, deadlines, and stubborn engineers; write with natural contractions, short 2–4 word pivots (*"Big problem."*, *"Not even close."*), and instant everyday scale anchors for every huge number. Keep **every scale comparison visual rich and visible from frame 1** (`heroFillMean >= 0.65`; never hide the main comparison object at `alpha = 0` during the opening 20% of a cut).
 
 ## 2. Shorts Architecture (Zack D. Films)
 - **Runtime & Density:** `32–42 s` (`55–85` words @ `150–165 WPM`, zero filler).
 - **12–15 Distinct Cuts (`1.5–3.0 s` ASL):** Never trap a Short inside 1 diagram/world. Cut rapidly across exterior -> cutaway -> extreme macro (`>=2.5x`) -> failed experiment -> scale comparison -> payoff.
-- **Dynamic Bounce Captions:** `2–3` word highlight chunks (active word pops in `#F59E0B` amber or `#38BDF8` cyan) inside `62%–75%` height safe band (`bottom 24%` & `right 18%` clear).
+- **Dynamic Bounce Captions:** `2–3` word highlight chunks (active word pops in `#F59E0B` amber or `#38BDF8` cyan) inside `62%–75%` height safe band (`bottom 24%` & `right 18%` clear). When measuring horizontal word spacing, reserve room for the active word's `scale()` pop + stroke overhang (`+0.16 * fontSize`) so hyphenated/long words (`THIRTY-SEVEN HIDDEN`) never touch adjacent words.
 - **Invisible Loop:** Final incomplete spoken clause flows directly into word 1; final visual matches frame 1 without a slow fade. No verbal "like/subscribe" begging.
 
 ## 3. Camera, Motion & Scene Polish
 - **Zero Camera Wobble / Random Drift:** Never use continuous `sin()`/`cos()` floating sway or random per-beat `(x, y, zoom)` offsets (`BO`/`VAR`). Lock technical cameras steady or use ONE purposeful motivated pan/push-in.
-- **0.0s Hard Cuts Only:** Ban `0.4–0.5 s` cross-dissolves that create dark half-faded blank frames.
-- **Zero Freeze Pockets (`freezedetect == 0`):** Keep continuous subtle prop motion (water, particles, gauges, heat shimmer) alive through beat tails, and animate mechanisms across 100% of each spoken sentence.
+- **0.0s Hard Cuts Only (Pacing Targets):** Ban `0.4–0.5 s` cross-dissolves that create dark half-faded blank frames. Target **`1.5–3.0 s` ASL on Shorts (`12–15` cuts)** and **`3.5–6.0 s` ASL on Long (`90–140` distinct visual cuts across 9 min; never let Long drift to `10+ s` ASL)**.
+- **Zero Freeze Pockets (`freezedetect == 0`):** Keep continuous subtle foreground/prop motion (water, particles, gauges, dot-matrix ripple, active card glow) alive across `100%` of each cue — never clamp reveals at `60%` leaving the last 2 seconds frozen.
 - **Ghost Clutter (`Branch Education`):** Dim inactive structure to `~40%` slate `#475569` while highlighting only the active mechanism (`#38BDF8`, `#F59E0B`, `#EF4444`) over `#0F172A`–`#0D2126` dark background + stationary grain/vignette.
-- **Full Collision Guard:** Register ALL HUD counters, gauges, dials, captions, logo watermark, and callouts into one shared collision check (`0` overlaps, `0` unintended cropped hero edges, `65–85%` hero screen fill).
+- **Full Collision Guard:** Register ALL HUD counters, gauges, dials, captions, logo watermark, end card, and callouts into one shared collision check (`0` overlaps, `0` unintended cropped hero edges, `>= 65%` hero screen fill).
 
 ## 4. Audio Design (Primal Space + Epic Mountain)
 - **Voice-First Timing:** Generate Kokoro narration (`af_heart` or `am_michael`, `0.25–0.45 s` pauses before twists) FIRST and retime all cues to measured audio durations.
 - **Cinematic Mix:** Replace bare oscillator arpeggios with atmospheric tension pads/drones, subtle continuous room/environmental ambience, **0.3–0.5 s complete music silence dropouts before major twists**, and realistic material foley (`-18 to -22 dB`).
 - **Master Target:** Sidechain duck BGM `-14 to -18 dB` under speech; two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` AAC.
 
-## 5. Mandatory Standalone Deliverables (`./publish/`)
-Never omit `.mp4`s or `.jpg` thumbnails from downloads. Deliver directly:
+## 5. Mandatory Standalone Deliverables & Downloadable Page UI
+Never omit `.mp4`s or `.jpg` thumbnails from downloads. Deliver and **expose EVERY file below as a direct clickable HTTP download link (`<a href="/publish/..." download>` / served statically from `public/publish/` or root `publish/`) right on the rendered preview page** (so a download manager like **Neat Download Manager** can grab every MP4, thumbnail, SRT, and upload pack directly from the page without size-capped bundle omissions):
 - `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` or `60` fps, H.264 `yuv420p`)
 - `./publish/<slug>_short_1080x1920.mp4` (`1080x1920`, `30` or `60` fps, H.264 `yuv420p`)
-- `./publish/<slug>_thumb_16x9_1280x720.jpg` & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)
+- `./publish/<slug>_thumb_16x9_1280x720.jpg` (plus Variant B & C 16:9 JPGs) & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)
 - `./publish/<slug>_long.srt` & `./publish/<slug>_short.srt`
 - `./publish/youtube-upload-pack.md`
+Show file size + direct download button + exact URL for every deliverable visibly on the main page (plus a clean "Copy all direct URLs" box for batch grabbing with Neat Downloader).
