@@ -29,9 +29,9 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 - **Full Collision Guard:** Register ALL HUD counters, gauges, dials, captions, logo watermark, end card, and callouts into one shared collision check (`0` overlaps, `0` unintended cropped hero edges, `>= 65%` hero screen fill).
 
 ## 4. Audio Design (Primal Space + Epic Mountain)
-- **Voice-First Timing:** Generate Kokoro narration (`af_heart` or `am_michael`, `0.25–0.45 s` pauses before twists) FIRST and retime all cues to measured audio durations.
-- **Cinematic Mix:** Replace bare oscillator arpeggios with atmospheric tension pads/drones, subtle continuous room/environmental ambience, **0.3–0.5 s complete music silence dropouts before major twists**, and realistic material foley (`-18 to -22 dB`).
-- **Master Target:** Sidechain duck BGM `-14 to -18 dB` under speech; two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` AAC.
+- **Voice-First Timing & Broadcast Vocal Chain:** Generate Kokoro narration (`af_heart` or `am_michael`, `0.25–0.45 s` pauses before twists) FIRST and retime all cues to measured audio durations. Always condition/level the raw voice stem (`highpass 75 Hz`, gentle `2.8:1` compression + `-1.8 dB` limiter) BEFORE mixing so one consonant peak never shrinks the entire narration.
+- **Clean Atmospheric Mix (Zero Noise Walls / Zero Foley Spam):** Keep room/wind ambience ultra-subtle (`<= -28 dB` below voice, soft `< 300 Hz` warm air only — NEVER unducked `6x` white-noise ocean/crowd static), never spam repetitive `while` loops of footsteps/ticks/sawtooth creaks/highpass white-noise `hiss` under speech, use **0.3–0.5 s complete music+ambience silence dropouts before major twists**, and use soft warm tactile accents (`<= -18 dB` below voice).
+- **Master Target:** Sidechain duck music (`-16 dB`), ambience (`-12 dB`), and accent SFX cleanly under speech; two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` AAC.
 
 ## 5. Mandatory Standalone Deliverables & Downloadable Page UI
 Never omit `.mp4`s or `.jpg` thumbnails from downloads. Deliver and **expose EVERY file below as a direct clickable HTTP download link (`<a href="/publish/..." download>` / served statically from `public/publish/` or root `publish/`) right on the rendered preview page** (so a download manager like **Neat Download Manager** can grab every MP4, thumbnail, SRT, and upload pack directly from the page without size-capped bundle omissions):

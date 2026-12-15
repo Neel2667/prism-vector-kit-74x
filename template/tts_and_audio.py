@@ -83,46 +83,57 @@ def nz(buf, when, dur, ftype, f0, f1, vol, q=1.0, swell=False):
     add(buf, when, y * env * vol)
 
 def sfx(buf, name, when, v=1.0):
-    v = v * 0.14
-    if name == 'whoosh': nz(buf, when, 0.55, 'bandpass', 250, 3200, v * 1.4, q=1.2, swell=True)
-    elif name == 'click': tone(buf, 1900, when, 0.03, 'square', v * 0.5, a=0.001); tone(buf, 900, when + 0.03, 0.03, 'square', v * 0.4, a=0.001)
-    elif name == 'pop': tone(buf, 720, when, 0.12, 'sine', v * 1.6, a=0.002, slide=160)
-    elif name == 'hit': tone(buf, 110, when, 0.5, 'sine', v * 3.0, a=0.003, slide=38); nz(buf, when, 0.25, 'lowpass', 900, 120, v * 1.8)
-    elif name == 'tone': tone(buf, 880, when, 0.7, 'sine', v * 1.2, a=0.005); tone(buf, 1320, when, 0.5, 'sine', v * 0.5, a=0.005)
-    elif name == 'tick': tone(buf, 1400, when, 0.04, 'triangle', v * 0.8, a=0.001)
-    elif name == 'riser': nz(buf, when, 1.2, 'bandpass', 200, 4200, v * 1.2, q=2.0, swell=True)
-    elif name == 'crack': nz(buf, when, 0.18, 'highpass', 2500, 6000, v * 2.0); tone(buf, 160, when, 0.2, 'sawtooth', v * 1.2, a=0.001, slide=60, lp=900)
+    v = v * 0.08
+    if name == 'whoosh': nz(buf, when, 0.45, 'bandpass', 220, 1400, v * 0.7, q=1.2, swell=True)
+    elif name == 'click': tone(buf, 1150, when, 0.025, 'sine', v * 0.55, a=0.002); tone(buf, 780, when + 0.025, 0.025, 'sine', v * 0.4, a=0.002)
+    elif name == 'pop': tone(buf, 580, when, 0.10, 'sine', v * 0.9, a=0.003, slide=180)
+    elif name == 'hit': tone(buf, 95, when, 0.42, 'sine', v * 1.9, a=0.005, slide=36); nz(buf, when, 0.18, 'lowpass', 320, 90, v * 0.6)
+    elif name == 'tone': tone(buf, 660, when, 0.8, 'sine', v * 0.7, a=0.015); tone(buf, 990, when, 0.65, 'sine', v * 0.3, a=0.02)
+    elif name == 'tick': tone(buf, 1100, when, 0.028, 'sine', v * 0.45, a=0.002)
+    elif name == 'riser': nz(buf, when, 1.0, 'bandpass', 180, 1400, v * 0.55, q=2.0, swell=True)
+    elif name == 'crack': nz(buf, when, 0.14, 'bandpass', 900, 2400, v * 0.7); tone(buf, 130, when, 0.18, 'triangle', v * 0.7, a=0.002, slide=55, lp=420)
+    elif name == 'creak': tone(buf, 82, when, 0.65, 'sine', v * 0.65, a=0.12, rel=0.35, slide=64); nz(buf, when, 0.55, 'bandpass', 140, 380, v * 0.35, swell=True)
+    elif name == 'hiss': nz(buf, when, 0.48, 'bandpass', 420, 1500, v * 0.45, swell=True)
 
-MOODBPM = {'curious': 96.0, 'tension': 84.0, 'payoff': 104.0}
+MOODBPM = {'curious': 92.0, 'tension': 84.0, 'payoff': 98.0}
 def music_step(mus, sfx_buf, mood, step, when, sd):
     bar, s, ci = step // 16, step % 16, (step // 16) % 4
     if mood == 'curious':
         ch = [(45, [0, 3, 7]), (41, [0, 4, 7]), (48, [0, 4, 7]), (43, [0, 4, 7])][ci]
         if s == 0:
-            for iv in ch[1]: tone(mus, mf(ch[0] + 12 + iv), when, sd * 16, 'triangle', 0.07, a=0.6, rel=1.2, lp=1200)
-            tone(mus, mf(ch[0]), when, sd * 3.5, 'sine', 0.22, a=0.01)
-        if s == 8: tone(mus, mf(ch[0]), when, sd * 3.0, 'sine', 0.16, a=0.01)
-        if s % 2 == 0: tone(mus, mf(ch[0] + 24 + ch[1][[0, 1, 2, 1, 2, 1, 0, 1][(s // 2) % 8]]), when, sd * 2.2, 'triangle', 0.06, a=0.004, lp=2600)
+            for iv in ch[1]: tone(mus, mf(ch[0] + 12 + iv), when, sd * 16, 'triangle', 0.045, a=0.7, rel=1.4, lp=720)
+            tone(mus, mf(ch[0]), when, sd * 4.5, 'sine', 0.15, a=0.03)
+        if s == 8: tone(mus, mf(ch[0]), when, sd * 3.5, 'sine', 0.11, a=0.03)
+        if s % 4 == 0: tone(mus, mf(ch[0] + 24 + ch[1][(s // 4) % 3]), when, sd * 3.0, 'sine', 0.04, a=0.015, rel=sd * 2.2)
     elif mood == 'tension':
-        if s == 0: tone(mus, mf(40), when, sd * 16, 'sawtooth', 0.06, a=1.2, rel=2.0, lp=180); tone(mus, mf(46), when, sd * 16, 'sine', 0.05, a=1.5, rel=2.0)
-        if s in (0, 6, 8): tone(mus, 58.0, when, 0.35, 'sine', 0.28, a=0.005, slide=34)
-        if s == 10 and bar % 2 == 1: tone(mus, mf(76 if bar % 4 == 1 else 77), when, sd * 5, 'sine', 0.05, a=0.02)
-        if s == 0 and bar % 4 == 3: sfx(sfx_buf, 'riser', when, 0.5)
+        if s == 0: tone(mus, mf(40), when, sd * 16, 'triangle', 0.055, a=1.0, rel=1.8, lp=220); tone(mus, mf(47), when, sd * 16, 'sine', 0.04, a=1.2, rel=1.8)
+        if s in (0, 8): tone(mus, 55.0, when, 0.42, 'sine', 0.16, a=0.015, slide=36)
+        if s == 10 and bar % 2 == 1: tone(mus, mf(72 if bar % 4 == 1 else 71), when, sd * 5, 'sine', 0.032, a=0.03)
     else:
         ch = [(48, [0, 4, 7]), (43, [0, 4, 7]), (45, [0, 3, 7]), (41, [0, 4, 7])][ci]
         if s == 0:
-            for iv in ch[1]: tone(mus, mf(ch[0] + 12 + iv), when, sd * 16, 'triangle', 0.08, a=0.4, rel=1.4, lp=1800)
-            tone(mus, mf(ch[0]), when, sd * 4.0, 'sine', 0.24, a=0.01)
-        if s == 8: tone(mus, mf(ch[0]), when, sd * 3.0, 'sine', 0.17, a=0.01)
-        if s % 4 == 2: tone(mus, mf(ch[0] + 24 + ch[1][(s // 4) % 3] + (12 if s > 7 else 0)), when, sd * 5.0, 'sine', 0.075, a=0.003)
+            for iv in ch[1]: tone(mus, mf(ch[0] + 12 + iv), when, sd * 16, 'triangle', 0.05, a=0.6, rel=1.5, lp=860)
+            tone(mus, mf(ch[0]), when, sd * 4.5, 'sine', 0.16, a=0.03)
+        if s == 8: tone(mus, mf(ch[0]), when, sd * 3.5, 'sine', 0.12, a=0.03)
+        if s % 4 == 2: tone(mus, mf(ch[0] + 24 + ch[1][(s // 4) % 3]), when, sd * 4.5, 'sine', 0.042, a=0.012)
+
+def process_voice(voice):
+    """Broadcast voice conditioning: highpass sub-mud, 2.8:1 leveling + peak ceiling before mixing."""
+    raw_v = os.path.join(WORK, '_voice_raw.wav'); cln_v = os.path.join(WORK, '_voice_clean.wav')
+    sf.write(raw_v, voice, SR, subtype='PCM_24')
+    af = 'highpass=f=75,equalizer=f=220:width_type=q:width=1.2:g=-1.5,equalizer=f=3000:width_type=q:width=1.4:g=1.8,acompressor=threshold=-20dB:ratio=2.8:attack=6:release=110:makeup=3.5dB,alimiter=limit=-1.8dB'
+    r = subprocess.run([FF, '-hide_banner', '-y', '-i', raw_v, '-af', af, cln_v], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-400:]
+    out, _ = sf.read(cln_v, dtype='float32')
+    if len(out) < len(voice): out = np.pad(out, (0, len(voice) - len(out)))
+    return out[:len(voice)]
 
 def build_audio(kind, clips):
     m = json.load(open(os.path.join(WORK, f'manifest_{kind}_timed.json')))
     T = float(m['total']); N = int(round(T * SR))
     voice, mus, sfx_buf = np.zeros(N, np.float32), np.zeros(N, np.float32), np.zeros(N, np.float32)
     for c, a in zip(m['cues'], clips): add(voice, c['voiceStart'], a, 1.0)
-    pk = np.abs(voice).max()
-    if pk > 1e-6: voice *= (10 ** (-3.0 / 20.0)) / pk
+    voice = process_voice(voice)
     cues = m['cues']
     def mood_at(tl):
         best = cues[0]
@@ -139,24 +150,28 @@ def build_audio(kind, clips):
         music_step(mus, sfx_buf, md, step_idx, next_tl, sd)
         next_tl += sd; step_idx += 1
     duck = np.ones(N, dtype=np.float32)
+    drop = np.ones(N, dtype=np.float32)
     for c, a in zip(cues, clips):
-        duck[max(0, int((c['voiceStart'] - 0.06) * SR)):min(N, int((c['voiceStart'] + len(a) / SR + 0.06) * SR))] = 0.20
-    b_d, a_d = butter(1, 12.0 / (SR / 2.0))
-    duck = np.clip(lfilter(b_d, a_d, duck), 0.18, 1.0).astype(np.float32)
+        duck[max(0, int((c['voiceStart'] - 0.06) * SR)):min(N, int((c['voiceStart'] + len(a) / SR + 0.06) * SR))] = 0.16
+    b_d, a_d = butter(1, 5.0 / (SR / 2.0))
+    duck = np.clip(lfilter(b_d, a_d, duck), 0.16, 1.0).astype(np.float32)
     for c in cues:
-        if (c.get('sfx') in ('crack', 'hit') and c.get('beat', 0) >= 0.25):
+        if (c.get('sfx') in ('crack', 'hit') and c.get('beat', 0) >= 0.25) or c.get('twist'):
             i1 = min(N, int((c['voiceStart'] + 0.02) * SR)); i0 = max(0, i1 - int(0.42 * SR))
-            if i1 > i0: duck[i0:i1] = np.minimum(duck[i0:i1], np.linspace(duck[i0], 0.0, i1 - i0, dtype=np.float32))
-    b_amb, a_amb = butter(2, [80.0 / (SR / 2.0), 420.0 / (SR / 2.0)], btype='band')
-    amb = lfilter(b_amb, a_amb, rs.randn(N).astype(np.float32)).astype(np.float32) * 0.012
+            if i1 > i0: drop[i0:i1] = np.minimum(drop[i0:i1], np.linspace(1.0, 0.0, i1 - i0, dtype=np.float32))
+            sfx(sfx_buf, 'riser', max(0.0, c['voiceStart'] - 1.15), 0.35)
+    b_amb, a_amb = butter(2, [60.0 / (SR / 2.0), 260.0 / (SR / 2.0)], btype='band')
+    amb = lfilter(b_amb, a_amb, rs.randn(N).astype(np.float32)).astype(np.float32) * 0.0022
     seen_scenes = set()
     for c in cues:
         if c['scene'] not in seen_scenes:
             seen_scenes.add(c['scene'])
-            if c['start'] > 0.4: sfx(sfx_buf, 'whoosh', max(0.0, c['start'] - 0.15), 0.9)
-        if c.get('sfx'): sfx(sfx_buf, c['sfx'], max(0.0, c['voiceStart'] - 0.05), 1.0)
-    if kind == 'long' and T > 270.5: sfx(sfx_buf, 'pop', 270.25, 1.0)
-    mix = voice * 0.95 + (mus * 0.42 * duck) + amb + (sfx_buf * 0.72)
+            if c['start'] > 0.4: sfx(sfx_buf, 'whoosh', max(0.0, c['start'] - 0.15), 0.45)
+        if c.get('sfx'): sfx(sfx_buf, c['sfx'], max(0.0, c['voiceStart'] - 0.06), 0.75)
+    if kind == 'long' and T > 270.5: sfx(sfx_buf, 'pop', 270.25, 0.6)
+    amb_duck = 0.25 + 0.75 * duck
+    sfx_duck = 0.45 + 0.55 * duck
+    mix = voice * 1.0 + (mus * 0.26 * duck * drop) + (amb * amb_duck * drop) + (sfx_buf * 0.45 * sfx_duck)
     mx = np.abs(mix).max()
     if mx > 0.92: mix *= 0.92 / mx
     wav_path = os.path.join(WORK, f'{kind}_mix.wav'); sf.write(wav_path, mix, SR)
