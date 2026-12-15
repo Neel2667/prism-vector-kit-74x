@@ -39,12 +39,13 @@ Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-less
 - **Clean Atmospheric Mix (Zero Noise Walls / Zero Foley Spam):** Keep room/wind ambience ultra-subtle (`<= -28 dB` below voice, soft `< 300 Hz` warm air only — NEVER unducked `6x` white-noise ocean/crowd static), never spam repetitive `while` loops of footsteps/ticks/sawtooth creaks/highpass white-noise `hiss` under speech, use **0.3–0.5 s complete music+ambience silence dropouts before major twists**, and use soft warm tactile accents (`<= -18 dB` below voice).
 - **Master Target:** Sidechain duck music (`-16 dB`), ambience (`-12 dB`), and accent SFX cleanly under speech; two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` AAC.
 
-## 5. Mandatory Standalone Deliverables & Static HTTP Serving (Neat Downloader Ready)
-Never omit `.mp4`s or `.jpg` thumbnails from downloads, and **never hide MP4 downloads behind a Next.js SSR build (`fs.statSync` / `next build` stripping runtime files into `"is rendering…"` placeholders)**:
-- Render cleanly at `30 fps` (or `60 fps` if fast), `-crf 19 -preset fast`, `-maxrate 8M` for razor-sharp edges, and serve via static `./publish/` (copy into `public/publish/` or `template/serve.mjs` with `Accept-Ranges: bytes` + `206 Partial Content` — NEVER Next.js SSR build splits):
-  - `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` fps, H.264 `yuv420p`, `< 95 MB`)
+## 5. Mandatory Standalone Deliverables & Playable Webpage Display
+Render ALL final deliverables into `./publish/` AND show/play them directly on the served webpage (do NOT build download-link tables, `<a download>` managers, or Next.js `fs.statSync` wrappers that fall back to `"is rendering…"`):
+- Render cleanly at `30 fps`, `-crf 19 -preset fast`, `-maxrate 8M` into `./publish/`:
+  - `./publish/<slug>_long_1080p.mp4` (`1920x1080`, `30` fps, H.264 `yuv420p`)
   - `./publish/<slug>_short_1080x1920.mp4` (`1080x1920`, `30` fps, H.264 `yuv420p`)
   - `./publish/<slug>_thumb_16x9_1280x720.jpg` (plus Variant B & C 16:9 JPGs) & `./publish/<slug>_thumb_9x16_1080x1920.jpg` (`< 1.8 MB`)
   - `./publish/<slug>_long.srt` & `./publish/<slug>_short.srt`
   - `./publish/youtube-upload-pack.md`
-- **Mandatory Live HTTP Verification Gate:** Before finishing, run `curl -sI` against the actually running web preview URL (`http://127.0.0.1:<PORT>/publish/<slug>_long_1080p.mp4` and `..._short_1080x1920.mp4`) and verify BOTH return **`HTTP/1.1 200 OK`**, `Content-Type: video/mp4`, and `Content-Length > 5000000`, AND verify `curl -s http://127.0.0.1:<PORT>/` contains real `<a href="/publish/...mp4" download>` links + exact file sizes + copyable direct URLs for Neat Download Manager (NEVER `"is rendering…"` / `"not rendered"`).
+- **Show directly on the webpage:** Serve `./publish/` statically (e.g. `public/publish/` or `template/serve.mjs` supporting HTTP `206` byte ranges) and embed BOTH playable MP4s directly on the main page with standard `<video controls preload="metadata" src="/publish/<slug>_long_1080p.mp4">` and `<video controls loop preload="metadata" src="/publish/<slug>_short_1080x1920.mp4">` players, show all 4 thumbnail `<img>` previews, and render the SRTs & `youtube-upload-pack.md` copy cleanly so the user can watch and grab them right off the page.
+- **Verify playable streams before finishing:** Run `curl -sI` on both `<video src>` URLs against the running server (`HTTP 200` + `Content-Type: video/mp4` + `Content-Length > 5000000`) and verify the rendered page HTML embeds both `<video` players directly (never `"is rendering..."` or placeholder states).
