@@ -1,56 +1,41 @@
-# Studio Production Rules (Lessplained 3.0 Spec — 3D Physical World + Kurzgesagt Vector)
+# Studio Production Rules (Lessplained 4.0 Spec — Path A: Pure Kurzgesagt 2D Vector Engine)
 
-Read `references/director-playbook.md`, `research/06-technical-specs-cheatsheet.md`, and `research/00-index-and-lessplained-gap-xray.md` before coding any scene. Inspect the working blueprints in `examples/styles/` (`kurzgesagt-cosmos`, `branch-hardware-3d`, `fern-3d-crime-room`, `machine-cutaway-3d`, `exploded-3d`, `hoog-3d-monolith`, `split-timeline-heist`, `engineering-force-diagram`) as your exact visual quality bar.
+Read `research/01-kurzgesagt-xray.md`, `research/06-technical-specs-cheatsheet.md`, and study `examples/styles/kurzgesagt-cosmos/demo/index.html` + `template/runtime/kurz_world.js` BEFORE writing any scene code.
 
 ## 0. Current Test Mode Lock (ACTIVE RIGHT NOW)
-We are currently locking the visual quality, audio mix, and web preview pipeline at **1-minute duration** before scaling back up to 10-minute episodes:
-- **Long (`16:9`, `1920×1080`, `30 fps`):** **`55–65 s`** (`14–18` hard cuts, `3.2–4.5 s` ASL, `145–170` words, `3` chapters, subtle `3 s` corner subscribe pill at `0:30`, end-card comment question in the final `10 s`).
-- **Short (`9:16`, `1080×1920`, `30 fps`):** **`50–62 s`** (`18–24` rapid hard cuts, `2.0–3.0 s` ASL, `135–160` words, dynamic 2–3 word bounce captions, invisible loop back to frame 1).
+We are locking the **Pure Kurzgesagt Vector look**, audio mix, and root preview streaming at **1-minute duration** before scaling back up to 10 minutes:
+- **Long (`16:9`, `1920×1080`, `30 fps`):** **`55–65 s`** (`14–18` hard cuts, `3.2–4.5 s` ASL, `145–170` words, `3` chapters, subtle `3 s` corner subscribe pill at `0:30`, end-card comment question in final `10 s`).
+- **Short (`9:16`, `1080×1920`, `30 fps`):** **`50–62 s`** (`18–24` rapid hard cuts, `2.0–3.0 s` ASL, `135–160` words, dynamic 2–3 word bounce captions in `62%–75%` band with `right 18%` clear, seamless loop back to word 1 / frame 1).
 
-*(Only switch back to `9–10 min Long` when explicitly instructed after a 60s test passes visual & preview inspection.)*
+*(Only switch back to `9–10 min Long` after this 60s Kurzgesagt test passes visual inspection.)*
 
 ---
 
-## 1. Visual Craft & Anti-Slop Rules (No SaaS Cards, No Toy Primitives)
-- **Strict Anti-Card / Anti-Dashboard Ban:**
-  - **NEVER** create floating rounded glass-card UI boxes (`drawGlassCard` checklists, bullet rows, flowcharts, Trello cards, bar-chart slides, or speech-bubble dialogue panels).
-  - You must visually tell the story with **physical metaphors, 3D mechanisms, and illustrated scenes** so a viewer understands what happened even with sound muted (`0` filler UI-card scenes in the episode).
-- **Mandatory 3D + 2D Cinema Mix (`template/runtime/`):**
-  - Use **`ExplainerStage`** (`template/runtime/stage.js`) + **`createPhysicalWorld` / `createThreeStage`** (`Three.js` ACES Filmic lighting, warm key + cool rim, procedural metallic/copper/concrete PBR materials, shadows, and 3D-projected leader lines) for mechanical cutaways, architectural spaces, physics forces, and exploded mechanisms (*Branch Education / Fern / Hoog* quality).
-  - Use **Kurzgesagt Zero-Outline Vector Scenes** on the 2D Canvas (`Path2D` broad Bezier shapes, dark-neighbor separation, ZERO uniform black cartoon outlines, atmospheric haze, layered worlds, expressive eyes with catchlights — see `kurzgesagt-cosmos` grammar) for environments, crowds, micro/macro scale jumps, and human stories.
-- **Hard Scene Diversity Cap:**
-  - **Maximum `2` uses** of any single scene set/3D stage across the entire 60s Long (`>= 8` completely distinct scenes/cameras across 14–18 cuts), and **maximum `2` uses** in the Short (`>= 12` distinct scenes/cuts). Never stretch 4–5 drawings over the whole video.
-- **Zero Camera Wobble / Zero Cross-Dissolves:**
-  - Use purposeful directional push-ins, orbital 3D cranes, or steady framing (`0.0 s` hard cuts or crisp 0.15s whip/flash accents; never dark half-faded 0.5s dissolves, never continuous `sin()` camera wobble).
-- **Zero Text Collisions (`template/render/readcheck.mjs`):**
-  - Draw all text via `stage.drawText(...)` and run headless `readcheck.mjs` on BOTH `16:9` and `9:16` (`0` out-of-frame boxes, `0` collisions, `0` blank/frozen spans). Keep lettering borderless and crisp (`<= 3` short labels/scene, never crowding mechanics).
+## 1. Strict Pure Kurzgesagt Visual Craft (ZERO Blocky 3D / ZERO Card Templates)
+- **BAN RAW THREE.JS `BoxGeometry` / `CylinderGeometry` BLOCKS:** Do **NOT** use `physical-world.js` / `three-helpers.js` / `new THREE.BoxGeometry` for buildings, bridges, bolts, or characters — raw procedural 3D meshes in 1-shot prompts look like dull grey/beige CAD blocks. Build **100% pure Kurzgesagt 2D Vector Canvas scenes** using `ExplainerStage` (`template/runtime/stage.js`) + `template/runtime/kurz_world.js`.
+- **BAN FLOATING UI / SAAS CARDS & SLIDES:** Never create rounded glass checklists, numbered flowchart cards, speech-bubble `talk` slides, or flat rectangle bar-chart slides (`0` dashboard UI card scenes).
+- **Mandatory Kurzgesagt Visual Grammar (`kurz_world.js` + `examples/styles/kurzgesagt-cosmos`):**
+  1. **Vibrant Saturated Worlds, Never Empty Mud/Beige Voids:** Always start scenes with multi-layer depth via `drawKurzBackdrop` (`cosmos`, `oceanDay`, `twilightCity`, `goldenDusk`, `labTeal`, `coralAlert`), nebula blooms, parallax `drawKurzCloud` banks, light rays, and foreground haze/particles.
+  2. **Zero Uniform Black Outlines:** Never draw cartoon black strokes around objects/characters. Separate overlapping elements using **dark-neighbor color fills + 2-tone shadow planes + top-left specular rims** (`drawBevelBlock`, `fillShape`).
+  3. **Signature Kurzgesagt Cast (`drawKurzBird` & `drawKurzCharacter`):** NEVER draw stick-limb `lineWidth` arms/legs or round goggle-glasses circles! Use `drawKurzBird` (feathered bird narrator/crew with tear-drop wings & glossy beak) and `drawKurzCharacter` (broad curved coats, organic Bezier arms, clipped eyes with colored iris + white catchlight).
+  4. **Inline Logo Guarantee (`template/logo_data.mjs`):** NEVER load the channel badge via relative `/assets/logo_src.jpg` URL (which renders as a blank white circle when Next.js/Vite root differs). ALWAYS import `{ loadChannelLogo, drawChannelBadge } from "/template/logo_data.mjs"` so the crisp `@Lessplained` emblem renders cleanly on every frame.
+  5. **Diversity & 2-Second No-Text Rule:** Mix wide environmental stages, 2.5D bevelled mechanical cutaways (`drawPipeConduit`, fluid/stress beams, cross-sections), macro scale zooms (`atom -> structure -> skyline`), and expressive character beats. **Max `2` uses** of any single stage layout in the 60s Long (`>= 8–10` genuinely distinct compositions) and **>= 12** in the Short.
+  6. **Zero Camera Wobble / Zero Cross-Dissolves:** Steady framing or smooth directional dolly/zoom push-ins (`st.useCamera(...)`), `0.0 s` hard cuts, zero frozen spans > `2 s`.
+  7. **Zero Text Collisions (`template/render/readcheck.mjs`):** Register all text via `stage.drawText(...)` (`<= 1` punchy borderless label per scene in Long) and run `readcheck.mjs --aspect both` (`0` out-of-frame boxes, `0` collisions).
 
-## 2. Packaging & Retention Beat Rules
-- **Unified Riddle:** Title (`35–55` chars, `<60`), Thumbnails (`3` × `1280×720` A/B/C variants + `1080×1920`, `0–3` punchy curiosity words, zero UI clutter, legible at `160 px` width), and first `10 s` pose ONE exact paradox without spoiling the answer.
-- **Topic Lane Discipline:** Stay inside *Hidden Engineering Wonders, Disasters & Everyday Physics Paradoxes*; never repeat any topic in `COVERED_TOPICS.md` or the user's live tracking sheet.
-- **Short Invisible Loop:** Final spoken incomplete phrase flows seamlessly into word 1; final visual frame seamlessly continues into frame 1. Zero verbal "like/subscribe" begging inside Shorts.
-- **Human Rhythm & Deadpan Wit:** Contrast real human stakes with 1 crisp dry understatement per act (*"Because nobody had checked the napkin math."*), clear contractions, and immediate scale anchors.
+---
 
-## 3. Audio Pipeline (`Kokoro TTS` + `template/audio/synth_audio.py` & `mix_master.py`)
-- Generate Kokoro narration (`af_heart` or `am_michael`, `155–165 WPM`) FIRST and export exact cue timings (`manifest_*_timed.json`) before locking visual cut timestamps.
-- Apply broadcast vocal EQ/compression/limiting (`highpass=75`, subtle presence boost, `2.8:1` compressor, `-1.8 dB` limiter) before mixing.
-- Layer stereo `synth_audio.py` Foley (`whoosh`, `pop`, `click`, `sub_drop`, `riser`, `chime`, `data_tick`, `stamp`) + filtered BGM underscore (`editorial_pulse`, `docu_drone`, etc.) ducked `-16 dB` under voice + `0.40 s` complete music silence dropouts (`--drops`) before twists.
-- Two-pass FFmpeg loudnorm to `-14.0 LUFS (±0.5)`, `<= -1.0 dBTP`, `48 kHz` stereo AAC (`192k`). Verify with FFmpeg `ebur128` + `freezedetect`.
+## 2. Packaging, Narration & `-14 LUFS` Audio
+- **Unified Riddle:** Title (`<60` chars), `3 × 1280×720` A/B/C JPG thumbnails + `1 × 1080×1920` JPG thumbnail (`0–3` curiosity words never repeating title words, legible at `160 px` width, `< 1.8 MB`), and first `10 s` pose ONE exact paradox.
+- **Topic Lane:** Strictly inside *Hidden Engineering Wonders, Disasters & Everyday Physics Paradoxes*; never repeat any topic in `COVERED_TOPICS.md` or the user's live tracking sheet.
+- **Voice-First Timing:** Generate Kokoro narration (`af_heart` or `am_michael`, `155–165 WPM`) FIRST, lock `manifest_*_timed.json`, then mix via `template/audio/mix_master.py` + `synth_audio.py` (`highpass=75`, EQ, compressor, stereo Foley, `-16 dB` ducked BGM, `0.40 s` `--drops` silence dropouts before twists, two-pass FFmpeg loudnorm to `-14.0 LUFS ± 0.5`, `<= -1.0 dBTP`, `48 kHz` stereo AAC).
+- **Headless Render:** Render via `template/render/render-video.mjs` (`30 fps`, `yuv420p`, `bt709`), verify with `ffprobe`, `ebur128`, `freezedetect`, and visually inspect contact sheets + all 4 thumbnails.
 
-## 4. Headless Render Engine (`template/render/render-video.mjs`)
-- Render BOTH aspect builds deterministically at `30 fps` (`1920×1080` Long, `1080×1920` Short, `bt709`, `yuv420p`) via Chromium (`render-video.mjs` + `FFMPEG_BIN` fallback to `ffmpeg-static`).
-- Verify `ffprobe`, `ebur128`, `freezedetect` (`0` freezes > `2s`), and visually inspect multi-frame contact sheets + 4 thumbnails before delivering.
+---
 
-## 5. Mandatory Root Preview & Download Delivery (NO Broken Preview)
-1. **Inspect Root Preview Server First:** Before serving deliverables, inspect the workspace root's `package.json`, `vite.config.*`, and running web process so the deliverables appear inside the **actual platform preview URL** (never spin up a hidden orphan `vite preview` port without building!).
-2. **Disable `viteSingleFile()`:** If `vite.config.ts`/`vite.config.js` includes `vite-plugin-singlefile` (`viteSingleFile()`), **REMOVE `viteSingleFile()`** — single-file bundling breaks serving external `.mp4` assets from `/public/publish/`.
-3. **Place Deliverables Where Preview Serves Them:** Copy all final files into root `./public/publish/` (and `./dist/publish/` if serving `dist/`):
-   - `<slug>_long_1080p.mp4`
-   - `<slug>_short_1080x1920.mp4`
-   - `<slug>_thumb_16x9_1280x720.jpg` (+ `_variantB.jpg`, `_variantC.jpg`) & `<slug>_thumb_9x16_1080x1920.jpg`
-   - `<slug>_long.srt`, `<slug>_short.srt`, `youtube-upload-pack.md`
-4. **Enable HTTP `206` Range Streaming:** Ensure the root dev/preview server handles `Range` byte requests for `.mp4` (via Vite plugin middleware in `vite.config.*` or `template/render/server.mjs`), and embed BOTH playable `<video controls preload="metadata" src="/publish/<slug>_long_1080p.mp4">` and `<video controls loop preload="metadata" src="/publish/<slug>_short_1080x1920.mp4">` plus direct `<a>` links & Neat Download URLs cleanly on the main page.
-5. **Live HTTP Verification Gate Before Finishing:** Run `curl` against the **running root preview port** and verify:
-   - `curl -sI http://127.0.0.1:<ACTIVE_PORT>/publish/<slug>_long_1080p.mp4` -> `200 OK`, `Content-Type: video/mp4`, `Content-Length > 1000000`
-   - `curl -s -r 0-1023 -D - http://127.0.0.1:<ACTIVE_PORT>/publish/<slug>_short_1080x1920.mp4 -o /dev/null` -> `206 Partial Content`
-   - Rendered HTML includes real `<video` tags and `<a href="/publish/...">` (no `"rendering..."` fallback).
+## 3. Root Preview & Playable Delivery (NO Broken Preview)
+1. Inspect workspace root `package.json`, `vite.config.*` / `next.config.*`, and running web server FIRST.
+2. Remove `viteSingleFile()` if using Vite (`vite-plugin-singlefile` breaks `/publish/*.mp4` static serving). Never spin up a hidden orphan port without building `dist/`.
+3. Copy ALL final deliverables into root `./public/publish/` (and `./dist/publish/` if serving `dist/`) and support HTTP `206` byte-range requests on `/publish/*.mp4`.
+4. Embed `<video controls preload="metadata" src="/publish/<slug>_long_1080p.mp4">` and `<video controls loop preload="metadata" src="/publish/<slug>_short_1080x1920.mp4">`, all 4 thumbnail `<img>` previews, and downloadable links/SRTs/upload pack directly on the main page.
+5. Verify with `curl -r 0-1023 -i http://127.0.0.1:<ACTIVE_PORT>/publish/<slug>_long_1080p.mp4` (and short) that both return `HTTP/1.1 206 Partial Content`, `Content-Type: video/mp4`, and `Content-Length > 1000000` before finishing.
