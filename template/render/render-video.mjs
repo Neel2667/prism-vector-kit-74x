@@ -213,6 +213,8 @@ export async function renderExplainer({
           absOut,
         ], { stdio: "ignore" });
         fs.unlinkSync(tmpSilent);
+      } else if (tmpSilent !== absOut && fs.existsSync(tmpSilent)) {
+        fs.renameSync(tmpSilent, absOut);
       }
     }
 
