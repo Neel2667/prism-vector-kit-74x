@@ -76,15 +76,17 @@ export function resolveTargetUrl(input, baseUrl, repoRoot) {
   const cleanInput = qIdx >= 0 ? input.slice(0, qIdx) : input;
   const extraQuery = qIdx >= 0 ? input.slice(qIdx + 1) : "";
 
-  // Accept style slug (e.g. "vox-halftone"), relative path, or directory containing index.html
-  const styleDemo = path.join(repoRoot, "styles", cleanInput, "demo", "index.html");
-  if (fs.existsSync(styleDemo)) {
-    return {
-      urlPath: `/styles/${cleanInput}/demo/index.html`,
-      absHtml: styleDemo,
-      extraMount: null,
-      extraQuery,
-    };
+  // Accept style slug (e.g. "branch-hardware-3d"), relative path, or directory containing index.html
+  for (const relBase of ["examples/styles", "styles"]) {
+    const styleDemo = path.join(repoRoot, relBase, cleanInput, "demo", "index.html");
+    if (fs.existsSync(styleDemo)) {
+      return {
+        urlPath: `/${relBase}/${cleanInput}/demo/index.html`,
+        absHtml: styleDemo,
+        extraMount: null,
+        extraQuery,
+      };
+    }
   }
 
   let abs = path.resolve(cleanInput);

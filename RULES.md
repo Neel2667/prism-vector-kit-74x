@@ -1,6 +1,6 @@
 # Studio Production Rules (Lessplained 3.0 Spec — 3D Physical World + Kurzgesagt Vector)
 
-Read `research/06-technical-specs-cheatsheet.md` and `research/00-index-and-lessplained-gap-xray.md` before coding any scene.
+Read `references/director-playbook.md`, `research/06-technical-specs-cheatsheet.md`, and `research/00-index-and-lessplained-gap-xray.md` before coding any scene. Inspect the working blueprints in `examples/styles/` (`kurzgesagt-cosmos`, `branch-hardware-3d`, `fern-3d-crime-room`, `machine-cutaway-3d`, `exploded-3d`, `hoog-3d-monolith`, `split-timeline-heist`, `engineering-force-diagram`) as your exact visual quality bar.
 
 ## 0. Current Test Mode Lock (ACTIVE RIGHT NOW)
 We are currently locking the visual quality, audio mix, and web preview pipeline at **1-minute duration** before scaling back up to 10-minute episodes:

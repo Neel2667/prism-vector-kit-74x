@@ -60,7 +60,7 @@ export async function renderExplainer({
     const fullUrl = `${srv.baseUrl}${resolved.urlPath}?aspect=${encodeURIComponent(normAspect)}&capture=1${extraQ}`;
     await page.goto(fullUrl, { waitUntil: "networkidle", timeout: 30000 });
     await page.waitForFunction(() => window.READY === true && typeof window.seekTo === "function", null, {
-      timeout: 15000,
+      timeout: 30000,
     });
 
     const pageMeta = await page.evaluate(() => ({
