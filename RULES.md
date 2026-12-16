@@ -28,6 +28,7 @@ We are locking the **Pure Kurzgesagt Vector look**, audio mix, and root preview 
 ## 2. Packaging, Narration & `-14 LUFS` Audio
 - **Unified Riddle:** Title (`<60` chars), `3 × 1280×720` A/B/C JPG thumbnails + `1 × 1080×1920` JPG thumbnail (`0–3` curiosity words never repeating title words, legible at `160 px` width, `< 1.8 MB`), and first `10 s` pose ONE exact paradox.
 - **Topic Lane:** Strictly inside *Hidden Engineering Wonders, Disasters & Everyday Physics Paradoxes*; never repeat any topic in `COVERED_TOPICS.md` or the user's live tracking sheet.
+- **No Unnecessary AI Disclosure Flags:** Stylized 2D vector explainer animations with standard narrator audio do NOT use realistic deepfakes — NEVER instruct uploaders/schedulers to set YouTube `syntheticMedia=true` (`containsSyntheticMedia`), and do NOT add `"synthetic"`/AI disclaimers into `youtube-upload-pack.md` descriptions.
 - **Voice-First Timing:** Generate Kokoro narration (`af_heart` or `am_michael`, `155–165 WPM`) FIRST, lock `manifest_*_timed.json`, then mix via `template/audio/mix_master.py` + `synth_audio.py` (`highpass=75`, EQ, compressor, stereo Foley, `-16 dB` ducked BGM, `0.40 s` `--drops` silence dropouts before twists, two-pass FFmpeg loudnorm to `-14.0 LUFS ± 0.5`, `<= -1.0 dBTP`, `48 kHz` stereo AAC).
 - **Headless Render:** Render via `template/render/render-video.mjs` (`30 fps`, `yuv420p`, `bt709`), verify with `ffprobe`, `ebur128`, `freezedetect`, and visually inspect contact sheets + all 4 thumbnails.
 
