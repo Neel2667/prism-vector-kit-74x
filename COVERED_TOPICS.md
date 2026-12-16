@@ -36,3 +36,4 @@ Check this list AND the live tracking sheet before selecting a topic:
 32. Why $9.99 prices trick human brains (left-digit bias)
 33. London Millennium Bridge wobble (synchronous lateral excitation)
 34. Lake Peigneur disaster (14-inch drill hole drained an entire lake, 1980)
+35. Hyatt Regency Kansas City skywalk collapse (one swapped hanger rod, 1981)

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lessplained 3D + Vector Hybrid Starter</title>
+  <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<script type="module">
+import * as T from "three";
+import { ExplainerStage } from "/template/runtime/stage.js";
+import { createPhysicalWorld, PhysicalMaterials } from "/template/runtime/physical-world.js";
+import { lerp, clamp, smoothstep, Easing } from "/template/runtime/motion.js";
+import { resolveScene } from "/template/runtime/cinema.js";
+
+const cuts = [
+  { start: 0, end: 2.5, kind: "3d", label: "STEEL LOAD PATH", cap: "One swapped rod doubled the load." },
+  { start: 2.5, end: 5.0, kind: "2d", label: "MICRO STRESS", cap: "And one seam took every ton." },
+];
+
+const st = new ExplainerStage({
+  id: "hybrid-starter",
+  title: "Hybrid 3D + Vector Starter",
+  fps: 30,
+  duration: 5.0,
+  chapters: cuts.map((c, i) => ({ start: c.start, end: c.end, title: `Act ${i + 1}` })),
+  captions: cuts.map(c => ({ start: c.start, end: c.end, text: c.cap })),
+});
+
+const world = createPhysicalWorld("noir-maquette", {
+  floor: false, fov: 34, exposure: 1.15, fogDensity: 0,
+});
+const { scene, camera } = world;
+const steel = PhysicalMaterials.brushedMetal("#c8d4e3", 0.85, 0.28);
+const copper = PhysicalMaterials.brushedMetal("#f59e0b", 0.88, 0.25);
+
+const rig = new T.Group();
+scene.add(rig);
+const beam = new T.Mesh(new T.BoxGeometry(5.2, 0.55, 1.4), steel);
+const rod = new T.Mesh(new T.CylinderGeometry(0.14, 0.14, 3.6, 24), steel);
+const nut = new T.Mesh(new T.CylinderGeometry(0.45, 0.45, 0.28, 6), copper);
+nut.position.set(0, -0.45, 0);
+rig.add(beam, rod, nut);
+
+const logoImg = new Image();
+logoImg.src = "/assets/logo_src.jpg";
+
+st.start((t) => {
+  const { scene: s, progress: p } = resolveScene(t, cuts);
+  const g = st.ctx, W = st.W, H = st.H;
+
+  if (s.kind === "3d") {
+    camera.position.set(lerp(4.6, 3.2, p), lerp(2.6, 1.4, p), lerp(6.8, 5.1, p));
+    camera.lookAt(0, 0, 0);
+    rig.rotation.y = p * 0.45;
+    nut.material.emissive.setHex(0xff3355);
+    nut.material.emissiveIntensity = 0.25 + 0.45 * Math.sin(t * 7) ** 2;
+    world.renderToStage(st);
+  } else {
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, "#0D2126");
+    bg.addColorStop(1, "#081226");
+    g.fillStyle = bg;
+    g.fillRect(0, 0, W, H);
+    const pulse = 0.5 + 0.5 * Math.sin(t * 6);
+    const gr = g.createRadialGradient(W * 0.5, H * 0.48, 0, W * 0.5, H * 0.48, 380);
+    gr.addColorStop(0, `rgba(255,87,112,${0.35 + 0.25 * pulse})`);
+    gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr;
+    g.fillRect(0, 0, W, H);
+    g.save();
+    g.translate(W * 0.5, H * 0.48);
+    g.fillStyle = "#E2E8F0";
+    g.fill(new Path2D("M-260 -80 H-20 V80 H-260 Z M20 -80 H260 V80 H20 Z"));
+    g.fillStyle = "#FF5770";
+    g.beginPath(); g.arc(0, 0, 42 + 12 * pulse, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+
+  // Channel badge
+  if (logoImg.complete && logoImg.naturalWidth > 0) {
+    const r = 28, bx = st.isPortrait ? 72 : W - 90, by = st.isPortrait ? 105 : 74;
+    g.save(); g.beginPath(); g.arc(bx, by, r, 0, Math.PI * 2); g.clip();
+    g.drawImage(logoImg, bx - r, by - r, r * 2, r * 2); g.restore();
+  }
+  st.drawText(s.label, st.safe.x, st.isPortrait ? 200 : 120, { size: 32, weight: 800, color: "#78EBF9" });
+  st.drawText(s.cap, W * 0.5, H * (st.isPortrait ? 0.68 : 0.86), { size: 46, weight: 800, color: "#F8FAFC", align: "center", shadowBlur: 12 });
+});
+</script>
+</body>
+</html>

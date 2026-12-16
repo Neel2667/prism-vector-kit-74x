@@ -1,11 +1,13 @@
-# Vector Explainer Studio Starter
+# Lessplained Studio Kit (v3.0 — 3D Physical-World + Kurzgesagt Vector)
 
-Self-contained reference architecture and production template for high-retention 2.5D vector explainers (16:9 ~10-minute Long + 9:16 32–42s seamless-loop Short).
+Production engine for high-retention explainers (`16:9` Long + `9:16` seamless-loop Short) using **Three.js 3D physical dioramas & hardware cutaways** mixed with **zero-outline Kurzgesagt vector art**, rendered deterministically via headless Chromium (`render-video.mjs`) and mixed with broadcast **Kokoro TTS + procedural Foley/BGM (`-14 LUFS`)**.
 
 ## Folder Map
-- `RULES.md` — Non-negotiable camera, retention, sound design, and packaging spec.
+- `RULES.md` — Active spec (**currently locked to `60s Test Mode`** for fast visual/preview sign-off), visual craft rules, and mandatory preview verification.
+- `package.json` — `three` + `playwright-core` dependencies.
 - `research/` — 5-channel benchmark X-rays (`Kurzgesagt`, `Branch Education / Animagraffs`, `Primal Space / Fern`, `Veritasium`, `Zack D. Films`) + `06-technical-specs-cheatsheet.md`.
-- `template/` — Kurzgesagt-grade vector & lighting kit (`art_kit.mjs`), Node Canvas + FFmpeg headless renderer (`driver.mjs`), broadcast vocal-conditioned Kokoro + ducking audio pipeline (`tts_and_audio.py`), and HTTP Range static deliverables server (`serve.mjs`).
-- `assets/logo_src.jpg` — Official circular channel mark (embed directly; do NOT draw a fallback icon).
-- `examples/ep37-hoover-dam/index.html` — Benchmark reference episode (*Hoover Dam: The 125-Year Heat Problem*). Study its multi-scene 2.5D art, thermal/isometric rendering, and upload-pack formatting — **never reuse its topic or scenes**, and apply the upgrades in `RULES.md` (zero camera wobble, `0.0s` hard cuts, 12–15 Short cuts, kinetic bounce captions, silence dropouts, HUD collision checks).
-- `COVERED_TOPICS.md` — Topics already produced (never repeat).
+- `template/runtime/` — `ExplainerStage` (`stage.js`), `createPhysicalWorld` & PBR studio materials (`physical-world.js`), `createThreeStage` (`three-helpers.js`), springs/easings (`motion.js`), cinema camera/captions (`cinema.js`, `cinema-fx.js`), vector glyphs (`primitives.js`), and interactive player HUD (`player.js`).
+- `template/render/` — Headless Chromium deterministic video renderer (`render-video.mjs`), Chrome/Playwright launcher (`browser.mjs`), readcheck collision auditor (`readcheck.mjs`), and HTTP `206` Range static server (`server.mjs`).
+- `template/audio/` — 48 kHz stereo Foley & BGM synthesizer (`synth_audio.py`) + broadcast vocal-conditioned `-14 LUFS` mixer with twist silence dropouts (`mix_master.py`).
+- `assets/logo_src.jpg` — Official circular `@Lessplained` channel mark.
+- `COVERED_TOPICS.md` — Already produced topics (never repeat).

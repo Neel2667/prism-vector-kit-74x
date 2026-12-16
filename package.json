@@ -1,0 +1,16 @@
+{
+  "name": "lessplained-studio-kit",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "3D Physical-World + Kurzgesagt Vector Explainer Engine for @Lessplained",
+  "scripts": {
+    "serve": "node template/render/server.mjs",
+    "render": "node template/render/render-video.mjs",
+    "readcheck": "node template/render/readcheck.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.170.0"
+  }
+}
